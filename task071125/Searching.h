@@ -1,0 +1,121 @@
+#include <array>
+#include <vector>
+template <typename T, unsigned long N>
+int linearSearch(std::array<T, N> arr, T target) {
+	for (int i = 0; i < N; i++) {
+		if (arr[i] == target) {
+			return i;
+		}
+	}
+	return -1;
+}
+
+template <typename T, unsigned long N>
+int linearSearch(std::array<T, N> arr, T target, int k) {
+	int count = 0;
+	for (int i = 0; i < N; i++) {
+		if (arr[i] == target) {
+			count++;
+			if (count == k) {
+				return i;
+			}
+		}
+	}
+
+	if (count == 0)
+		return -1;
+	else
+		return -2;
+}
+
+template <typename T>
+int linearSearch(std::vector<T> v, T target) {
+	for (int i = 0; i < v.size(); i++) {
+		if (v[i] == target) {
+			return i;
+		}
+	}
+	return -1;
+}
+
+template <typename T>
+int linearSearch(std::vector<T> v, T target, int k) {
+	//write the block instructions
+}
+
+
+template <typename T, unsigned long N>
+int binarySearch(std::array<T, N> arr, T target) {
+	int left = 0, right = N - 1;
+	while (left <= right) {
+		int middle = left + (right - left) / 2;
+		if (arr[middle] == target) {
+			return middle;
+		}
+		else if (target < arr[middle]) {
+			right = middle - 1;
+		}
+		else {
+			left = middle + 1;
+		}
+	}
+	return -1;
+}
+template <typename T>
+int binarySearch(std::vector<T> arr, T target) {
+	int left = 0, right = arr.size() - 1;
+	while (left <= right) {
+		int middle = left + (right - left) / 2;
+		if (arr[middle] == target) {
+			return middle;
+		}
+		else if (target < arr[middle]) {
+			right = middle - 1;
+		}
+		else {
+			left = middle + 1;
+		}
+	}
+	return -1;
+}
+template <typename T, unsigned long N>
+int binarySearchFirst(std::array<T, N> arr, T target) {
+	if (N == 0) return -1; 
+
+	int left = 0, right = static_cast<int>(N) - 1;
+	int ans = -1;
+
+	while (left <= right) {
+		int mid = left + (right - left) / 2;
+
+		if (arr[mid] >= target) {
+			if (arr[mid] == target) ans = mid; 
+			right = mid - 1;  
+		}
+		else {
+			left = mid + 1;
+		}
+	}
+	return ans;
+}
+
+template <typename T>
+int binarySearchFirst(std::vector<T> arr, T target) {
+	if (arr.empty()) return -1;
+
+	int left = 0, right = static_cast<int>(arr.size()) - 1;
+	int ans = -1;
+
+	while (left <= right) {
+		int mid = left + (right - left) / 2;
+
+		if (arr[mid] >= target) {
+			if (arr[mid] == target) ans = mid;
+			right = mid - 1; 
+		}
+		else {
+			left = mid + 1;
+		}
+	}
+	return ans;
+}
